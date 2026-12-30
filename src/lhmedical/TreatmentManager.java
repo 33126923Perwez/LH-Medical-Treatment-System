@@ -50,6 +50,7 @@ public class TreatmentManager {
         Treatment treatment = new Treatment(treatmentId, patient, practitioner,
                 estimatedCost, durationDays, startDate);
         treatments.add(treatment);
+        practitioner.setAvailable(false);
         return treatment;
     }
 
