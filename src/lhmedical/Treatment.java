@@ -2,107 +2,92 @@ package lhmedical;
 
 import java.time.LocalDate;
 
-/**
- * Represents one course of treatment for a patient.
- */
+/** Represents a treatment course started for a patient by a contact practitioner. */
 public class Treatment {
-    public enum Status {
-        ACTIVE, COMPLETED, CANCELLED
-    }
+    public enum Status { ACTIVE, COMPLETED, CANCELLED }
 
     private final int treatmentId;
     private final Patient patient;
-    private final Practitioner practitioner;
-    private final double estimatedCost;
+    private final Practitioner contactPractitioner;
+    private final double agreedEstimatedCost;
+    private final int durationDays;
     private final LocalDate startDate;
     private Status status;
+    private Double finalCost;
     private LocalDate completionDate;
 
-    public Treatment(int treatmentId, Patient patient,
-                     Practitioner practitioner, double estimatedCost,
-                     LocalDate startDate) {
+    public Treatment(int treatmentId, Patient patient, Practitioner contactPractitioner,
+                     double agreedEstimatedCost, int durationDays, LocalDate startDate) {
         if (treatmentId <= 0) {
             throw new IllegalArgumentException("Treatment ID must be greater than zero.");
         }
-        if (patient == null || practitioner == null) {
-            throw new IllegalArgumentException("A patient and practitioner are required.");
+        if (patient == null || contactPractitioner == null) {
+            throw new IllegalArgumentException("A patient and contact practitioner are required.");
         }
-        if (Double.isNaN(estimatedCost) || Double.isInfinite(estimatedCost)
-                || estimatedCost < 0) {
-            throw new IllegalArgumentException("Treatment cost cannot be negative.");
+        if (!contactPractitioner.isAvailable()) {
+            throw new IllegalArgumentException("The selected practitioner is not available.");
+        }
+        if (Double.isNaN(agreedEstimatedCost) || Double.isInfinite(agreedEstimatedCost)
+                || agreedEstimatedCost < 0) {
+            throw new IllegalArgumentException("Estimated cost cannot be negative.");
+        }
+        if (durationDays <= 0) {
+            throw new IllegalArgumentException("Treatment duration must be greater than zero days.");
         }
         if (startDate == null) {
             throw new IllegalArgumentException("A treatment start date is required.");
         }
-
         this.treatmentId = treatmentId;
         this.patient = patient;
-        this.practitioner = practitioner;
-        this.estimatedCost = estimatedCost;
+        this.contactPractitioner = contactPractitioner;
+        this.agreedEstimatedCost = agreedEstimatedCost;
+        this.durationDays = durationDays;
         this.startDate = startDate;
         this.status = Status.ACTIVE;
-        this.completionDate = null;
     }
 
-    public int getTreatmentId() {
-        return treatmentId;
-    }
+    public int getTreatmentId() { return treatmentId; }
+    public Patient getPatient() { return patient; }
+    public Practitioner getContactPractitioner() { return contactPractitioner; }
+    public double getAgreedEstimatedCost() { return agreedEstimatedCost; }
+    public int getDurationDays() { return durationDays; }
+    public LocalDate getStartDate() { return startDate; }
+    public Status getStatus() { return status; }
+    public Double getFinalCost() { return finalCost; }
+    public LocalDate getCompletionDate() { return completionDate; }
 
-    public Patient getPatient() {
-        return patient;
-    }
-
-    public Practitioner getPractitioner() {
-        return practitioner;
-    }
-
-    public double getEstimatedCost() {
-        return estimatedCost;
-    }
-
-    public LocalDate getStartDate() {
-        return startDate;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public LocalDate getCompletionDate() {
-        return completionDate;
-    }
-
-    public void complete(LocalDate date) {
+    public void complete(double finalCost, LocalDate date) {
         if (status != Status.ACTIVE) {
-            throw new IllegalStateException("Only an active treatment can be completed.");
+            throw new IllegalStateException("Only an active treatment course can be completed.");
+        }
+        if (Double.isNaN(finalCost) || Double.isInfinite(finalCost) || finalCost < 0) {
+            throw new IllegalArgumentException("Final cost cannot be negative.");
         }
         if (date == null || date.isBefore(startDate)) {
-            throw new IllegalArgumentException(
-                    "Completion date must be on or after the start date.");
+            throw new IllegalArgumentException("Completion date must be on or after the start date.");
         }
-
-        status = Status.COMPLETED;
-        completionDate = date;
+        this.finalCost = finalCost;
+        this.completionDate = date;
+        this.status = Status.COMPLETED;
     }
 
     public void cancel() {
         if (status == Status.COMPLETED) {
-            throw new IllegalStateException("A completed treatment cannot be cancelled.");
+            throw new IllegalStateException("A completed treatment course cannot be cancelled.");
         }
         status = Status.CANCELLED;
     }
 
     @Override
     public String toString() {
-        String completed = (completionDate == null)
-                ? "Not completed" : completionDate.toString();
-
-        return "Treatment ID: " + treatmentId
+        return "Treatment course ID: " + treatmentId
                 + "\nPatient: " + patient.getName()
-                + "\nPractitioner: " + practitioner.getName()
-                + "\nEstimated cost: " + String.format("%.2f", estimatedCost)
+                + "\nContact practitioner: " + contactPractitioner.getName()
+                + "\nAgreed estimated cost: " + String.format("%.2f", agreedEstimatedCost)
+                + "\nAgreed duration: " + durationDays + " days"
                 + "\nStart date: " + startDate
                 + "\nStatus: " + status
-                + "\nCompletion date: " + completed;
+                + "\nFinal cost: " + (finalCost == null ? "Not recorded" : String.format("%.2f", finalCost))
+                + "\nCompletion date: " + (completionDate == null ? "Not completed" : completionDate);
     }
 }
