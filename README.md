@@ -4,13 +4,16 @@ A Java console application implementing the core **Start Treatment Course** use 
 
 ## Features
 - Register patients and store their medical history.
-- Display patient details and medical history before starting a course.
+- Display patient details and medical history for staff review before starting a course.
 - Register contact practitioners and track availability.
-- Require patient identity confirmation before starting a course.
+- Ask a staff member to confirm that patient identity has been checked.
 - Record the estimated treatment cost and expected duration.
-- Require the patient to accept the estimate.
-- Create an active course with the patient, allocated practitioner, agreed estimated cost, duration and start date.
+- Require the patient to accept the estimate before a course is created.
+- Allocate an available practitioner and record the agreed cost, duration and start date.
 - Record final cost and completion date, or cancel an uncompleted course.
+- Release the practitioner when a course is completed or cancelled.
+
+The identity prompt is a manual demonstration step. It does not authenticate identity documents or connect to an external identity service.
 
 ## Requirements
 - JDK 21 or newer (JDK 23 is suitable)
@@ -31,6 +34,8 @@ javac -d out src/lhmedical/Patient.java src/lhmedical/Practitioner.java src/lhme
 java -cp out lhmedical.Main
 java -cp out lhmedical.TreatmentManagerTest
 ```
+
+The test runner currently contains 14 checks. They cover patient registration, treatment-course creation rules, practitioner availability, completion and cancellation rules.
 
 ## Project structure
 - `src/lhmedical/Patient.java`
