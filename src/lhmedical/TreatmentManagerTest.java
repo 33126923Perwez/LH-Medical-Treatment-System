@@ -20,6 +20,8 @@ public class TreatmentManagerTest {
         runTest("Record final cost and complete an active course", TreatmentManagerTest::completeCourse);
         runTest("Reject completion date before start date", TreatmentManagerTest::invalidCompletionDate);
         runTest("Reject cancellation after completion", TreatmentManagerTest::cancelCompleted);
+        runTest("Release practitioner when course is completed", TreatmentManagerTest::releasePractitionerOnCompletion);
+        runTest("Release practitioner when active course is cancelled", TreatmentManagerTest::releasePractitionerOnCancellation);
         System.out.println("----------------------------------------");
         System.out.println("Tests passed: " + passed);
         System.out.println("Tests failed: " + failed);
@@ -117,5 +119,22 @@ public class TreatmentManagerTest {
         t.complete(100, LocalDate.of(2026, 12, 5));
         try { t.cancel(); throw new AssertionError("Completed course was cancelled."); }
         catch (IllegalStateException expected) { }
+    }
+
+    private static void releasePractitionerOnCompletion() {
+        TreatmentManager m = managerWithRecords();
+        Treatment t = m.startTreatmentCourse(3, 1, 2, 100, 5,
+                LocalDate.of(2026, 12, 1), true, true);
+        if (m.findPractitioner(2).isAvailable()) throw new AssertionError("Practitioner should be allocated.");
+        t.complete(100, LocalDate.of(2026, 12, 5));
+        if (!m.findPractitioner(2).isAvailable()) throw new AssertionError("Practitioner was not released.");
+    }
+
+    private static void releasePractitionerOnCancellation() {
+        TreatmentManager m = managerWithRecords();
+        Treatment t = m.startTreatmentCourse(3, 1, 2, 100, 5,
+                LocalDate.of(2026, 12, 1), true, true);
+        t.cancel();
+        if (!m.findPractitioner(2).isAvailable()) throw new AssertionError("Practitioner was not released.");
     }
 }
