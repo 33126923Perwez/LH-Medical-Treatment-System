@@ -1,25 +1,36 @@
-# LH Medical Patient Treatment Management System
+# LH Medical – Start Treatment Course
 
-A beginner-friendly Java console application for managing patients, practitioners, and treatments.
-
-## Requirements
-- Java Development Kit (JDK) 21 or newer (JDK 23 is suitable)
-- Apache NetBeans
-
-## Open in NetBeans
-1. Download or clone this repository.
-2. In NetBeans, choose **File > Open Project**.
-3. Select the project folder.
-4. Run `lhmedical.Main`.
+A Java console application implementing the core **Start Treatment Course** use case selected in Assignment 1 for the LH Medical case study.
 
 ## Features
-- Register and view patients
-- Register practitioners
-- Create, view, complete, and cancel treatments
-- Validate IDs, ages, costs, and treatment dates
+- Register patients and store their medical history.
+- Display patient details and medical history before starting a course.
+- Register contact practitioners and track availability.
+- Require patient identity confirmation before starting a course.
+- Record the estimated treatment cost and expected duration.
+- Require the patient to accept the estimate.
+- Create an active course with the patient, allocated practitioner, agreed estimated cost, duration and start date.
+- Record final cost and completion date, or cancel an uncompleted course.
 
-## Run tests
-Run the `lhmedical.TreatmentManagerTest` class. It is a simple Java test runner and does not require an external testing library.
+## Requirements
+- JDK 21 or newer (JDK 23 is suitable)
+- NetBeans or another Java IDE, or a terminal
+
+## Open in NetBeans
+1. Extract the project folder.
+2. In NetBeans, choose **File > Open Project**.
+3. Select `LHMedicalSystem_Submission`.
+4. Run `lhmedical.Main`.
+5. Run `lhmedical.TreatmentManagerTest` separately to execute the tests.
+
+## Run from a terminal
+From the project folder:
+
+```bash
+javac -d out src/lhmedical/Patient.java src/lhmedical/Practitioner.java src/lhmedical/Treatment.java src/lhmedical/TreatmentManager.java src/lhmedical/Main.java src/lhmedical/TreatmentManagerTest.java
+java -cp out lhmedical.Main
+java -cp out lhmedical.TreatmentManagerTest
+```
 
 ## Project structure
 - `src/lhmedical/Patient.java`
@@ -29,4 +40,5 @@ Run the `lhmedical.TreatmentManagerTest` class. It is a simple Java test runner 
 - `src/lhmedical/Main.java`
 - `src/lhmedical/TreatmentManagerTest.java`
 
-The program stores data in memory for demonstration; data is reset when the application closes.
+## Scope and limitations
+The application demonstrates the main Start Treatment Course flow. Insurance checks, notification delivery, repeat prescriptions and referrals are shown as optional use-case extensions but are not connected to external services in this prototype. Data is stored in memory and is lost when the application closes. All sample data is fictional. Do not use this educational prototype with real patient information.
