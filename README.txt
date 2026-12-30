@@ -1,16 +1,28 @@
-LH MEDICAL SYSTEM - NETBEANS PROJECT
+LH MEDICAL - START TREATMENT COURSE
 
-1. Extract this folder.
-2. Open NetBeans.
-3. Choose File > Open Project and select the LHMedicalSystem folder.
-4. Use JDK 21 or a compatible newer JDK.
-5. Run the project. Main.java is the application entry point.
-6. To run the simple test runner, right-click TreatmentManagerTest.java and choose Run File.
+This Java console application implements the core Start Treatment Course use case selected in Assignment 1.
 
-The application starts with fictional sample records:
-Patient 1001: John Smith
-Practitioner 2001: Dr David Brown
-Treatment 3001: £500.00
+Features
+- Register patients and store their medical history.
+- Display patient details and medical history before starting a course.
+- Register contact practitioners and track their availability.
+- Require identity verification before the course is started.
+- Record the estimated treatment cost and expected duration.
+- Require the patient's acceptance of the estimate.
+- Start a treatment course with the patient, contact practitioner, agreed cost, duration and start date.
+- Record final cost and completion date, or cancel an uncompleted course.
 
-All records are held in memory. They are cleared when the program closes.
-The application is an educational prototype and must not be used with real patient data.
+Open in NetBeans
+1. Extract this project folder.
+2. Open NetBeans and choose File > Open Project.
+3. Select the extracted LHMedicalSystem_Submission folder.
+4. Use JDK 21 or a compatible newer JDK (JDK 23 is suitable).
+5. Run lhmedical.Main.
+6. To run the tests, right-click lhmedical.TreatmentManagerTest and choose Run File.
+
+Run from a terminal
+javac -d out src/lhmedical/Patient.java src/lhmedical/Practitioner.java src/lhmedical/Treatment.java src/lhmedical/TreatmentManager.java src/lhmedical/Main.java src/lhmedical/TreatmentManagerTest.java
+java -cp out lhmedical.Main
+java -cp out lhmedical.TreatmentManagerTest
+
+The program includes fictional sample data. Records are stored in memory and are cleared when the program closes. Insurance checks, notifications, repeat prescriptions and referrals are optional extensions and are not connected to external services. This is an educational prototype and must not be used with real patient data.
