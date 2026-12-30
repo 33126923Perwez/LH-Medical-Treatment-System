@@ -69,13 +69,15 @@ public class Treatment {
         this.finalCost = finalCost;
         this.completionDate = date;
         this.status = Status.COMPLETED;
+        contactPractitioner.setAvailable(true);
     }
 
     public void cancel() {
-        if (status == Status.COMPLETED) {
-            throw new IllegalStateException("A completed treatment course cannot be cancelled.");
+        if (status != Status.ACTIVE) {
+            throw new IllegalStateException("Only an active treatment course can be cancelled.");
         }
         status = Status.CANCELLED;
+        contactPractitioner.setAvailable(true);
     }
 
     @Override
