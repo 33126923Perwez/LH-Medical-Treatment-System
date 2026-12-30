@@ -1,8 +1,6 @@
 package lhmedical;
 
-/**
- * Stores the basic details of one hospital patient.
- */
+/** Stores the details and medical history of a patient. */
 public class Patient {
     private final int patientId;
     private final String name;
@@ -22,34 +20,20 @@ public class Patient {
         if (medicalHistory == null) {
             throw new IllegalArgumentException("Medical history cannot be null.");
         }
-
         this.patientId = patientId;
         this.name = name.trim();
         this.age = age;
         this.medicalHistory = medicalHistory.trim();
     }
 
-    public int getPatientId() {
-        return patientId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public String getMedicalHistory() {
-        return medicalHistory;
-    }
+    public int getPatientId() { return patientId; }
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getMedicalHistory() { return medicalHistory; }
 
     @Override
     public String toString() {
-        return "Patient ID: " + patientId
-                + "\nName: " + name
-                + "\nAge: " + age
-                + "\nMedical history: " + medicalHistory;
+        return "Patient ID: " + patientId + "\nName: " + name
+                + "\nAge: " + age + "\nMedical history: " + medicalHistory;
     }
 }
